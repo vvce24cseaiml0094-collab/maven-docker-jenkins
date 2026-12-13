@@ -38,27 +38,19 @@ pipeline {
 
         stage('Push to Docker Hub') {
             steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'dockerhub-creds',
-                        usernameVariable: 'DOCKER_USERNAME',
-                        passwordVariable: 'DOCKER_PASSWORD'
-                    )
-                ]) {
-                    bat '''
-                        @echo off
-                        echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USERNAME% --password-stdin
-                        if errorlevel 1 exit /b 1
-
-                        docker push %DOCKER_IMAGE%:build-%BUILD_NUMBER%
-                        if errorlevel 1 exit /b 1
-
-                        docker push %DOCKER_IMAGE%:latest
-                        if errorlevel 1 exit /b 1
-
-                        docker logout
-                    '''
-                }
+               withCredentials([
+    usernamePassword(
+        credentialsId: 'dockerhub-creds',
+        usernameVariable: 'DOCKER_USERNAME',
+        passwordVariable: 'DOCKER_PASSWORD'
+    )
+]) {
+    bat '''
+        @echo off
+        echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USERNAME% --password-stdin
+        if errorlevel 1 exit /b 1
+    '''
+}
             }
         }
     }
