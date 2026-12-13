@@ -9,10 +9,11 @@ pipeline {
     stages {
 
         stage('Checkout') {
-            steps {
-                echo 'Source code is downloaded from GitHub'
-            }
-        }
+    steps {
+        echo 'Downloading source code from GitHub'
+        checkout scm
+    }
+}
 
         stage('Maven Build and Test') {
             steps {
